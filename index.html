@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yI6OFa72sHddfl7umUL1/unPC9X/sPZyYOPCEZMpilE='; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data: https://raheem.goatcounter.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BOOZGpEWiLbt+09O5iMzq9TR5jGUZctZdArUaxgoTmY='; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data: https://raheem.goatcounter.com; base-uri 'none'; form-action 'none'">
     <meta name="theme-color" content="#000000">
     <title>Campus Venues & Timetable</title>
     <link rel="stylesheet" href="styles.css">
@@ -47,6 +47,9 @@
 
         /* ---- Backdrops. --u is the size unit: 1vmin on the page, 1px inside a picker tile. All artwork here is original. ---- */
         #bgLayer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .announce { border: 1px solid rgb(var(--accent) / .35); box-shadow: 0 0 0 1px rgb(var(--strong) / .15), 0 10px 30px -12px rgb(var(--strong) / .55); animation: annIn .5s ease-out both; }
+        @keyframes annIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .announce { animation: none; } }
         .theme-bg { --u: 1vmin; position: absolute; inset: 0; overflow: hidden; background-color: rgb(var(--bg)); }
         #bgLayer.theme-bg { position: fixed; }
         .theme-tile .theme-bg { --u: 1px; }
@@ -136,6 +139,15 @@
                 </div>
             </div>
         </header>
+
+        <div id="announce" role="status" class="hidden announce glass relative mb-4 rounded-2xl p-4 pr-11 text-left">
+            <span data-i18n="annTag" class="inline-flex items-center rounded-full bg-strong px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-onstrong">New</span>
+            <p data-i18n="annTitle" class="mt-2 text-base font-bold tracking-tight text-ink">Timetable updated: Draft 3</p>
+            <p data-i18n="annBody" class="mt-1 text-sm leading-relaxed text-ink/80">The IFM Semester 1 timetable is now Draft 3. Many classes and rooms have changed, so check your course again in My Classes.</p>
+            <button type="button" id="annClose" data-i18n-aria="annClose" aria-label="Dismiss announcement" class="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-ink/70 hover:text-ink hover:bg-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
 
         <div id="notice" class="hidden mb-4 rounded-2xl border border-warn/20 bg-warn/10 text-warn text-sm p-3.5"></div>
 
@@ -406,6 +418,9 @@
         // ---- Language: English and Swahili. t() fills {name} slots and HTML-escapes the values. ----
         const I18N = {
             en: {
+                annTag: "New", annTitle: "Timetable updated: Draft 3",
+                annBody: "The IFM Semester 1 timetable is now Draft 3. Many classes and rooms have changed, so check your course again in My Classes.",
+                annClose: "Dismiss announcement",
                 headline: "Find a free room,\nskip the hunt", sub: "Live lecture-room availability at IFM, plus your own class timetable.",
                 search: "Search room (e.g., TH E, 342)...", clearSearch: "Clear search", filter2: "Free for 2+ hours (group study)",
                 tabFree: "Free Now", tabBusy: "In Use", tabClasses: "My Classes", courseAria: "Choose your course",
@@ -433,6 +448,9 @@
                 th_midnight: "Midnight", th_aurora: "Aurora", th_soleil: "Soleil", th_denim: "Denim", th_pixel: "Pixel", th_rouge: "Rouge"
             },
             sw: {
+                annTag: "Mpya", annTitle: "Ratiba imesasishwa: Draft 3",
+                annBody: "Ratiba ya Muhula wa 1 wa IFM sasa ni Draft 3. Vipindi na vyumba vingi vimebadilika, kwa hivyo angalia tena kozi yako kwenye Vipindi Vyangu.",
+                annClose: "Funga tangazo",
                 headline: "Pata chumba kilicho wazi,\nbila kuhangaika", sub: "Hali ya vyumba vya mihadhara IFM papo hapo, pamoja na ratiba yako ya masomo.",
                 search: "Tafuta chumba (mf. TH E, 342)...", clearSearch: "Futa utafutaji", filter2: "Wazi kwa saa 2+ (kusoma kikundi)",
                 tabFree: "Wazi Sasa", tabBusy: "Vinatumika", tabClasses: "Vipindi Vyangu", courseAria: "Chagua kozi yako",
@@ -651,7 +669,8 @@
         // Remember the student's course on this phone. Storage can be blocked, so never let it throw.
         function loadSaved(key) { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } }
         function save(key, value) { try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {} }
-        const COURSE_KEY = "campusVenues.course", GROUP_KEY = "campusVenues.group", LANG_KEY = "campusVenues.lang", THEME_KEY = "campusVenues.theme";
+        const COURSE_KEY = "campusVenues.course", GROUP_KEY = "campusVenues.group", LANG_KEY = "campusVenues.lang", THEME_KEY = "campusVenues.theme", ANN_KEY = "campusVenues.announce";
+        const ANN_ID = "draft3";                         // change this id to show a new announcement to everybody again
 
         // ---- Themes: the look is a data-theme attribute on <html>; the colours live in the CSS variables. ----
         const THEMES = ["midnight", "aurora", "soleil", "denim", "pixel", "rouge"];
@@ -910,6 +929,8 @@
         applyTheme();
         lang = loadLang();
         if (GC_CODE) $("privacyNote").classList.remove("hidden");
+        if (loadSaved(ANN_KEY) !== ANN_ID) $("announce").classList.remove("hidden");
+        $("annClose").addEventListener("click", () => { $("announce").classList.add("hidden"); save(ANN_KEY, ANN_ID); });
         applyLang();
         applyView();
         tick();
