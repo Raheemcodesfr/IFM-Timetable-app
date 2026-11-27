@@ -219,16 +219,7 @@
   "day": "Monday",
   "start": "07:00",
   "end": "09:00",
-  "venue": "F",
-  "module": "EFU_07101",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Monday",
-  "start": "07:00",
-  "end": "09:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07101",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -1011,16 +1002,7 @@
   "day": "Monday",
   "start": "09:00",
   "end": "11:00",
-  "venue": "F",
-  "module": "MTU_07101",
-  "type": "Lecture",
-  "course": "BAIT_1C"
- },
- {
-  "day": "Monday",
-  "start": "09:00",
-  "end": "11:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "MTU_07101",
   "type": "Lecture",
   "course": "BAIT_1C"
@@ -1830,16 +1812,7 @@
   "day": "Monday",
   "start": "11:00",
   "end": "13:00",
-  "venue": "F",
-  "module": "EFU_07102",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Monday",
-  "start": "11:00",
-  "end": "13:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07102",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -2649,16 +2622,7 @@
   "day": "Monday",
   "start": "13:00",
   "end": "15:00",
-  "venue": "F",
-  "module": "AFU_07114",
-  "type": "Lecture",
-  "course": "BAIT_1C"
- },
- {
-  "day": "Monday",
-  "start": "13:00",
-  "end": "15:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "AFU_07114",
   "type": "Lecture",
   "course": "BAIT_1C"
@@ -3459,16 +3423,7 @@
   "day": "Monday",
   "start": "15:00",
   "end": "17:00",
-  "venue": "F",
-  "module": "ITU 07101X",
-  "type": "Lecture",
-  "course": "BAIT_1C"
- },
- {
-  "day": "Monday",
-  "start": "15:00",
-  "end": "17:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "ITU 07101X",
   "type": "Lecture",
   "course": "BAIT_1C"
@@ -4206,16 +4161,7 @@
   "day": "Monday",
   "start": "17:00",
   "end": "19:00",
-  "venue": "F",
-  "module": "EFU_07103",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Monday",
-  "start": "17:00",
-  "end": "19:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07103",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -4710,16 +4656,7 @@
   "day": "Monday",
   "start": "19:00",
   "end": "21:00",
-  "venue": "F",
-  "module": "ITU 07101X",
-  "type": "Lecture",
-  "course": "BAIT_1B"
- },
- {
-  "day": "Monday",
-  "start": "19:00",
-  "end": "21:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "ITU 07101X",
   "type": "Lecture",
   "course": "BAIT_1B"
@@ -5232,16 +5169,7 @@
   "day": "Tuesday",
   "start": "07:00",
   "end": "09:00",
-  "venue": "F",
-  "module": "GSU_07103",
-  "type": "Lecture",
-  "course": "BAIT_1C"
- },
- {
-  "day": "Tuesday",
-  "start": "07:00",
-  "end": "09:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07103",
   "type": "Lecture",
   "course": "BAIT_1C"
@@ -6024,16 +5952,7 @@
   "day": "Tuesday",
   "start": "09:00",
   "end": "11:00",
-  "venue": "F",
-  "module": "EFU_07102",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Tuesday",
-  "start": "09:00",
-  "end": "11:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07102",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -6816,16 +6735,7 @@
   "day": "Tuesday",
   "start": "11:00",
   "end": "13:00",
-  "venue": "F",
-  "module": "AFU_07114",
-  "type": "Lecture",
-  "course": "BAIT_1B"
- },
- {
-  "day": "Tuesday",
-  "start": "11:00",
-  "end": "13:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "AFU_07114",
   "type": "Lecture",
   "course": "BAIT_1B"
@@ -7635,16 +7545,7 @@
   "day": "Tuesday",
   "start": "13:00",
   "end": "15:00",
-  "venue": "F",
-  "module": "MTU_07101",
-  "type": "Lecture",
-  "course": "BAIT_1B"
- },
- {
-  "day": "Tuesday",
-  "start": "13:00",
-  "end": "15:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "MTU_07101",
   "type": "Lecture",
   "course": "BAIT_1B"
@@ -8472,16 +8373,7 @@
   "day": "Tuesday",
   "start": "15:00",
   "end": "17:00",
-  "venue": "F",
-  "module": "MTU_07101",
-  "type": "Lecture",
-  "course": "BAIT_1A"
- },
- {
-  "day": "Tuesday",
-  "start": "15:00",
-  "end": "17:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "MTU_07101",
   "type": "Lecture",
   "course": "BAIT_1A"
@@ -9219,16 +9111,7 @@
   "day": "Tuesday",
   "start": "17:00",
   "end": "19:00",
-  "venue": "F",
-  "module": "GSU_07103",
-  "type": "Lecture",
-  "course": "BAIT_1B"
- },
- {
-  "day": "Tuesday",
-  "start": "17:00",
-  "end": "19:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07103",
   "type": "Lecture",
   "course": "BAIT_1B"
@@ -9786,16 +9669,7 @@
   "day": "Tuesday",
   "start": "19:00",
   "end": "21:00",
-  "venue": "F",
-  "module": "GSU_07102",
-  "type": "Lecture",
-  "course": "BAIT_1B"
- },
- {
-  "day": "Tuesday",
-  "start": "19:00",
-  "end": "21:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07102",
   "type": "Lecture",
   "course": "BAIT_1B"
@@ -10344,16 +10218,7 @@
   "day": "Wednesday",
   "start": "07:00",
   "end": "09:00",
-  "venue": "F",
-  "module": "AFU_07114",
-  "type": "Lecture",
-  "course": "BAIT_1A"
- },
- {
-  "day": "Wednesday",
-  "start": "07:00",
-  "end": "09:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "AFU_07114",
   "type": "Lecture",
   "course": "BAIT_1A"
@@ -11118,16 +10983,7 @@
   "day": "Wednesday",
   "start": "09:00",
   "end": "11:00",
-  "venue": "F",
-  "module": "ITU 07101X",
-  "type": "Lecture",
-  "course": "BAIT_1A"
- },
- {
-  "day": "Wednesday",
-  "start": "09:00",
-  "end": "11:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "ITU 07101X",
   "type": "Lecture",
   "course": "BAIT_1A"
@@ -11964,16 +11820,7 @@
   "day": "Wednesday",
   "start": "11:00",
   "end": "13:00",
-  "venue": "F",
-  "module": "EFU_07105",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Wednesday",
-  "start": "11:00",
-  "end": "13:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07105",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -12810,16 +12657,7 @@
   "day": "Wednesday",
   "start": "13:00",
   "end": "15:00",
-  "venue": "F",
-  "module": "GSU_07103",
-  "type": "Lecture",
-  "course": "BAIT_1A"
- },
- {
-  "day": "Wednesday",
-  "start": "13:00",
-  "end": "15:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07103",
   "type": "Lecture",
   "course": "BAIT_1A"
@@ -13638,16 +13476,7 @@
   "day": "Wednesday",
   "start": "15:00",
   "end": "17:00",
-  "venue": "F",
-  "module": "GSU_07102",
-  "type": "Lecture",
-  "course": "BAIT_1A"
- },
- {
-  "day": "Wednesday",
-  "start": "15:00",
-  "end": "17:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07102",
   "type": "Lecture",
   "course": "BAIT_1A"
@@ -14412,16 +14241,7 @@
   "day": "Wednesday",
   "start": "17:00",
   "end": "19:00",
-  "venue": "F",
-  "module": "EFU_07106",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Wednesday",
-  "start": "17:00",
-  "end": "19:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07106",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -14997,16 +14817,7 @@
   "day": "Wednesday",
   "start": "19:00",
   "end": "21:00",
-  "venue": "F",
-  "module": "EFU_07104",
-  "type": "Lecture",
-  "course": "BEF_1C"
- },
- {
-  "day": "Wednesday",
-  "start": "19:00",
-  "end": "21:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07104",
   "type": "Lecture",
   "course": "BEF_1C"
@@ -15546,16 +15357,7 @@
   "day": "Thursday",
   "start": "07:00",
   "end": "09:00",
-  "venue": "F",
-  "module": "EFU_07102",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Thursday",
-  "start": "07:00",
-  "end": "09:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07102",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -16347,16 +16149,7 @@
   "day": "Thursday",
   "start": "09:00",
   "end": "11:00",
-  "venue": "F",
-  "module": "EFU_07106",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Thursday",
-  "start": "09:00",
-  "end": "11:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07106",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -17184,16 +16977,7 @@
   "day": "Thursday",
   "start": "11:00",
   "end": "13:00",
-  "venue": "F",
-  "module": "EFU_07106",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Thursday",
-  "start": "11:00",
-  "end": "13:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07106",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -18039,16 +17823,7 @@
   "day": "Thursday",
   "start": "13:00",
   "end": "15:00",
-  "venue": "F",
-  "module": "EFU_07101",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Thursday",
-  "start": "13:00",
-  "end": "15:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07101",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -18849,16 +18624,7 @@
   "day": "Thursday",
   "start": "15:00",
   "end": "17:00",
-  "venue": "F",
-  "module": "EFU_07104",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Thursday",
-  "start": "15:00",
-  "end": "17:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07104",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -19650,16 +19416,7 @@
   "day": "Thursday",
   "start": "17:00",
   "end": "19:00",
-  "venue": "F",
-  "module": "EFU_07101",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Thursday",
-  "start": "17:00",
-  "end": "19:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07101",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -20181,16 +19938,7 @@
   "day": "Thursday",
   "start": "19:00",
   "end": "21:00",
-  "venue": "F",
-  "module": "EFU_07103",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Thursday",
-  "start": "19:00",
-  "end": "21:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07103",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -20802,16 +20550,7 @@
   "day": "Friday",
   "start": "07:00",
   "end": "09:00",
-  "venue": "F",
-  "module": "EFU_07105",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Friday",
-  "start": "07:00",
-  "end": "09:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07105",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -21675,16 +21414,7 @@
   "day": "Friday",
   "start": "09:00",
   "end": "11:00",
-  "venue": "F",
-  "module": "EFU_07103",
-  "type": "Lecture",
-  "course": "BEF_1B"
- },
- {
-  "day": "Friday",
-  "start": "09:00",
-  "end": "11:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07103",
   "type": "Lecture",
   "course": "BEF_1B"
@@ -22440,16 +22170,7 @@
   "day": "Friday",
   "start": "11:00",
   "end": "12:00",
-  "venue": "F",
-  "module": "G2_BFU 08107",
-  "type": "Tutorial",
-  "course": "BBF_3B"
- },
- {
-  "day": "Friday",
-  "start": "11:00",
-  "end": "12:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "G2_BFU 08107",
   "type": "Tutorial",
   "course": "BBF_3B"
@@ -22944,16 +22665,7 @@
   "day": "Friday",
   "start": "14:00",
   "end": "15:00",
-  "venue": "F",
-  "module": "G2_ACT 04103",
-  "type": "Tutorial",
-  "course": "BCAcc_B"
- },
- {
-  "day": "Friday",
-  "start": "14:00",
-  "end": "15:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "G2_ACT 04103",
   "type": "Tutorial",
   "course": "BCAcc_B"
@@ -23421,16 +23133,7 @@
   "day": "Friday",
   "start": "15:00",
   "end": "17:00",
-  "venue": "F",
-  "module": "EFU_07104",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Friday",
-  "start": "15:00",
-  "end": "17:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07104",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -24132,16 +23835,7 @@
   "day": "Friday",
   "start": "17:00",
   "end": "19:00",
-  "venue": "F",
-  "module": "EFU_07105",
-  "type": "Lecture",
-  "course": "BEF_1A"
- },
- {
-  "day": "Friday",
-  "start": "17:00",
-  "end": "19:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "EFU_07105",
   "type": "Lecture",
   "course": "BEF_1A"
@@ -24726,16 +24420,7 @@
   "day": "Friday",
   "start": "19:00",
   "end": "21:00",
-  "venue": "F",
-  "module": "GSU_07102",
-  "type": "Lecture",
-  "course": "BAIT_1C"
- },
- {
-  "day": "Friday",
-  "start": "19:00",
-  "end": "21:00",
-  "venue": "H",
+  "venue": "Function Hall (F/H)",
   "module": "GSU_07102",
   "type": "Lecture",
   "course": "BAIT_1C"
