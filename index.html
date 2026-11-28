@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BOOZGpEWiLbt+09O5iMzq9TR5jGUZctZdArUaxgoTmY='; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data: https://raheem.goatcounter.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xo6FJ/41sXLJ4UUFVLc+HcirWd5O4/A+mplCwRh6Zbg='; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data: https://raheem.goatcounter.com; base-uri 'none'; form-action 'none'">
     <meta name="theme-color" content="#000000">
     <title>Campus Venues & Timetable</title>
     <link rel="stylesheet" href="styles.css">
@@ -142,8 +142,8 @@
 
         <div id="announce" role="status" class="hidden announce glass relative mb-4 rounded-2xl p-4 pr-11 text-left">
             <span data-i18n="annTag" class="inline-flex items-center rounded-full bg-strong px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-onstrong">New</span>
-            <p data-i18n="annTitle" class="mt-2 text-base font-bold tracking-tight text-ink">Timetable updated: Draft 3</p>
-            <p data-i18n="annBody" class="mt-1 text-sm leading-relaxed text-ink/80">The IFM Semester 1 timetable is now Draft 3. Many classes and rooms have changed, so check your course again in My Classes.</p>
+            <p data-i18n="annTitle" class="mt-2 text-base font-bold tracking-tight text-ink">3 new updates this week</p>
+            <p data-i18n="annBody" class="mt-1 text-sm leading-relaxed text-ink/80">Plan ahead to see free rooms at any day and time, tap Day view on a room for its whole day, and add your classes to your calendar. Timetable is Draft 3.</p>
             <button type="button" id="annClose" data-i18n-aria="annClose" aria-label="Dismiss announcement" class="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-ink/70 hover:text-ink hover:bg-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
@@ -158,6 +158,35 @@
                     class="glass w-full p-3.5 pl-5 pr-10 rounded-full text-ink placeholder-ink/55 focus:outline-none focus:ring-2 focus:ring-accent/70">
                 <button id="clearSearch" type="button" data-i18n-aria="clearSearch" aria-label="Clear search"
                     class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-ink/70 hover:text-ink">&times;</button>
+            </div>
+            <div class="space-y-2">
+                <button type="button" id="planBtn" aria-expanded="false" aria-controls="planPanel"
+                    class="glass flex w-full items-center justify-between gap-3 px-4 py-3 rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70">
+                    <span class="flex items-center gap-2.5">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        <span data-i18n="planBtn" class="text-sm font-semibold text-ink/80">Plan ahead</span>
+                    </span>
+                    <span id="planState" class="text-xs font-bold text-accent">Now</span>
+                </button>
+                <div id="planPanel" class="hidden glass rounded-2xl p-4 space-y-3">
+                    <div>
+                        <p data-i18n="planDay" class="text-xs font-semibold text-ink/80 mb-1.5">Day</p>
+                        <div id="planDays" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label for="planTime" data-i18n="planTime" class="text-xs font-semibold text-ink/80">Time</label>
+                        <input type="time" id="planTime" step="900" class="glass rounded-full px-3.5 py-1.5 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-accent/70">
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-plan-add="60" data-i18n="planIn1" class="glass px-3 py-1.5 rounded-full text-xs font-bold text-ink/80 hover:text-ink">In 1 hour</button>
+                        <button type="button" data-plan-add="120" data-i18n="planIn2" class="glass px-3 py-1.5 rounded-full text-xs font-bold text-ink/80 hover:text-ink">In 2 hours</button>
+                        <button type="button" data-plan-tom data-i18n="planTom" class="glass px-3 py-1.5 rounded-full text-xs font-bold text-ink/80 hover:text-ink">Tomorrow 08:00</button>
+                    </div>
+                </div>
+                <div id="planBanner" class="hidden flex items-center justify-between gap-3 rounded-2xl bg-accent/10 ring-1 ring-accent/30 px-4 py-2.5">
+                    <p id="planShowing" class="text-xs font-semibold text-ink/90"></p>
+                    <button type="button" id="planReset" data-i18n="planBack" class="flex-shrink-0 text-xs font-bold text-accent hover:text-ink underline underline-offset-2">Back to now</button>
+                </div>
             </div>
             <label class="glass flex items-center justify-between gap-3 px-4 py-3 rounded-2xl cursor-pointer">
                 <span data-i18n="filter2" class="text-sm font-semibold text-ink/80">Free for 2+ hours (group study)</span>
@@ -408,18 +437,112 @@
             if (s.kind === "busy") return venue + " is in use until " + s.time + ".";
             return venue;
         }
+        // ---- Plan ahead: look at any day and time, not only now ----
+        const TIME_RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+        function makePlan(day, hhmm) {                       // validated input -> { day, minutes }, or null if it is junk
+            if (!DAY_ORDER.includes(day) || !TIME_RE.test(String(hhmm))) return null;
+            return { day, minutes: toMin(String(hhmm)) };
+        }
+        function nextDay(day) { const i = DAY_ORDER.indexOf(day); return i < 0 ? null : DAY_ORDER[(i + 1) % 7]; }
+        function shiftTime(at, addMin) {                     // "in 90 minutes", rolling into the next day (Sunday wraps to Monday)
+            let i = DAY_ORDER.indexOf(at.day), total = at.minutes + addMin;
+            if (i < 0) return null;
+            while (total >= 1440) { total -= 1440; i = (i + 1) % 7; }
+            return { day: DAY_ORDER[i], minutes: total };
+        }
+
+        // ---- Day view: one room on one day. Busy blocks are merged, free gaps are what is left between open and close. ----
+        function roomDay(index, venue, day, open, close) {
+            const list = (index.byVenue.get(venue) || new Map()).get(day) || [];
+            const busy = [];
+            for (const b of list) {                          // already sorted by start
+                const last = busy[busy.length - 1];
+                if (last && b.s <= last.e) last.e = Math.max(last.e, b.e);
+                else busy.push({ s: b.s, e: b.e });
+            }
+            const free = [];
+            let cur = open;
+            for (const x of busy) {
+                if (x.s > cur) free.push({ s: cur, e: Math.min(x.s, close) });
+                cur = Math.max(cur, x.e);
+            }
+            if (cur < close) free.push({ s: cur, e: close });
+            const groups = new Map();                        // same time, module and type in one line, with every course
+            for (const b of list) {
+                const key = b.s + "|" + b.e + "|" + b.module + "|" + b.type;
+                if (!groups.has(key)) groups.set(key, { s: b.s, e: b.e, module: b.module, type: b.type, courses: [] });
+                const c = b.course || "Unknown Course", g = groups.get(key);
+                if (!g.courses.includes(c)) g.courses.push(c);
+            }
+            return { busy, free: free.filter(f => f.e > f.s), classes: [...groups.values()] };
+        }
+
+        // ---- Add to calendar: an iCalendar (.ics) file with one weekly repeating event per class ----
+        function campusDateParts(date = new Date()) {        // the date on campus, which can differ from the phone's date
+            const p = new Intl.DateTimeFormat("en-GB", { timeZone: CAMPUS_TZ, year: "numeric", month: "numeric", day: "numeric", weekday: "long" }).formatToParts(date);
+            const g = type => p.find(x => x.type === type).value;
+            return { y: parseInt(g("year"), 10), m: parseInt(g("month"), 10), d: parseInt(g("day"), 10), day: g("weekday") };
+        }
+        function icsEscape(s) { return String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+        function icsFold(line) {                             // lines may be 75 characters at most; a continuation starts with a space
+            const out = [];
+            let rest = line;
+            while (rest.length > 70) { out.push(rest.slice(0, 70)); rest = " " + rest.slice(70); }
+            out.push(rest);
+            return out;
+        }
+        function buildICS(days, o) {                         // days: getCourseSchedule(...).days; o: { title, today, weeks, stamp }
+            const pad = n => String(n).padStart(2, "0");
+            const ymd = dt => dt.getUTCFullYear() + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate());
+            const hms = hhmm => { const m = toMin(hhmm); return pad(Math.floor(m / 60)) + pad(m % 60) + "00"; };
+            const stamp = o.stamp.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+            const base = Date.UTC(o.today.y, o.today.m - 1, o.today.d), ti = DAY_ORDER.indexOf(o.today.day);
+            const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IFM Dar Campus Timetable//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+                "X-WR-CALNAME:" + icsEscape(o.title), "X-WR-TIMEZONE:" + CAMPUS_TZ,
+                "BEGIN:VTIMEZONE", "TZID:" + CAMPUS_TZ, "BEGIN:STANDARD", "DTSTART:19700101T000000",
+                "TZOFFSETFROM:+0300", "TZOFFSETTO:+0300", "TZNAME:EAT", "END:STANDARD", "END:VTIMEZONE"];
+            const uids = new Set();
+            let count = 0;
+            for (const d of days) {
+                const di = DAY_ORDER.indexOf(d.day);
+                if (di < 0) continue;
+                const first = new Date(base + ((di - ti + 7) % 7) * 864e5);   // the next time this weekday comes round, today included
+                for (const c of d.classes) {
+                    let uid = (o.title + "-" + d.day + "-" + c.start + "-" + c.module).replace(/[^A-Za-z0-9]+/g, "-");
+                    for (let k = 2; uids.has(uid); k++) uid = uid.replace(/(-\d+)?$/, "-" + k);
+                    uids.add(uid);
+                    count++;
+                    const where = c.venues && c.venues.length ? c.venues.join(" / ") : "";
+                    lines.push("BEGIN:VEVENT", "UID:" + uid + "@ifm-campus-timetable", "DTSTAMP:" + stamp,
+                        "DTSTART;TZID=" + CAMPUS_TZ + ":" + ymd(first) + "T" + hms(c.start),
+                        "DTEND;TZID=" + CAMPUS_TZ + ":" + ymd(first) + "T" + hms(c.end),
+                        "RRULE:FREQ=WEEKLY;COUNT=" + o.weeks,
+                        "SUMMARY:" + icsEscape(c.module + (c.type ? " (" + c.type + ")" : "")));
+                    if (where) lines.push("LOCATION:" + icsEscape(where));
+                    lines.push("DESCRIPTION:" + icsEscape(o.title), "END:VEVENT");
+                }
+            }
+            lines.push("END:VCALENDAR");
+            return { text: lines.flatMap(icsFold).join("\r\n") + "\r\n", count };
+        }
         // </core>
 
         const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-        const state = { counts: { free: null, busy: null }, index: null, bookings: [], now: null, view: "available", search: "", lastKey: "", selectedCourse: "", group: "", filter2Hours: false };
+        const state = { counts: { free: null, busy: null }, index: null, bookings: [], now: null, view: "available", search: "", lastKey: "", selectedCourse: "", group: "", filter2Hours: false, plan: null, planOpen: false, expanded: new Set(), icsWeeks: 12 };
         const $ = id => document.getElementById(id);
 
         // ---- Language: English and Swahili. t() fills {name} slots and HTML-escapes the values. ----
         const I18N = {
             en: {
-                annTag: "New", annTitle: "Timetable updated: Draft 3",
-                annBody: "The IFM Semester 1 timetable is now Draft 3. Many classes and rooms have changed, so check your course again in My Classes.",
+                annTag: "New", annTitle: "3 new updates this week",
+                annBody: "Plan ahead to see free rooms at any day and time, tap Day view on a room for its whole day, and add your classes to your calendar. Timetable is Draft 3.",
+                planBtn: "Plan ahead", planNow: "Now", planDay: "Day", planTime: "Time", planIn1: "In 1 hour", planIn2: "In 2 hours",
+                planTom: "Tomorrow 08:00", planBack: "Back to now", planShowing: "Showing rooms for {d} at {t}",
+                dayBtn: "Day view", dayHide: "Hide day view", dayOf: "{d}", dayFree: "Free", dayClasses: "Classes",
+                dayNone: "No classes this day, so it is free all day.", dayBar: "Busy and free times for {v} on {d}",
+                icsBtn: "Add to calendar", icsRepeat: "Repeat for", icsWeeks: "{n} weeks",
+                icsDone: "Calendar file ready: {n} classes. Open it to add them.", icsFail: "Could not make the calendar file.",
                 annClose: "Dismiss announcement",
                 headline: "Find a free room,\nskip the hunt", sub: "Live lecture-room availability at IFM, plus your own class timetable.",
                 search: "Search room (e.g., TH E, 342)...", clearSearch: "Clear search", filter2: "Free for 2+ hours (group study)",
@@ -448,8 +571,14 @@
                 th_midnight: "Midnight", th_aurora: "Aurora", th_soleil: "Soleil", th_denim: "Denim", th_pixel: "Pixel", th_rouge: "Rouge"
             },
             sw: {
-                annTag: "Mpya", annTitle: "Ratiba imesasishwa: Draft 3",
-                annBody: "Ratiba ya Muhula wa 1 wa IFM sasa ni Draft 3. Vipindi na vyumba vingi vimebadilika, kwa hivyo angalia tena kozi yako kwenye Vipindi Vyangu.",
+                annTag: "Mpya", annTitle: "Masasisho 3 mapya wiki hii",
+                annBody: "Panga mapema uone vyumba vilivyo wazi siku na saa yoyote, bonyeza Ratiba ya siku kwenye chumba kuona siku nzima, na uweke vipindi vyako kwenye kalenda. Ratiba ni Draft 3.",
+                planBtn: "Panga mapema", planNow: "Sasa", planDay: "Siku", planTime: "Saa", planIn1: "Baada ya saa 1", planIn2: "Baada ya saa 2",
+                planTom: "Kesho 08:00", planBack: "Rudi sasa", planShowing: "Inaonyesha vyumba vya {d} saa {t}",
+                dayBtn: "Ratiba ya siku", dayHide: "Ficha ratiba ya siku", dayOf: "{d}", dayFree: "Wazi", dayClasses: "Vipindi",
+                dayNone: "Hakuna vipindi siku hii, kwa hivyo ni wazi siku nzima.", dayBar: "Nyakati za matumizi na wazi za {v}, {d}",
+                icsBtn: "Ongeza kwenye kalenda", icsRepeat: "Rudia kwa", icsWeeks: "wiki {n}",
+                icsDone: "Faili ya kalenda iko tayari: vipindi {n}. Ifungue kuviongeza.", icsFail: "Imeshindwa kutengeneza faili ya kalenda.",
                 annClose: "Funga tangazo",
                 headline: "Pata chumba kilicho wazi,\nbila kuhangaika", sub: "Hali ya vyumba vya mihadhara IFM papo hapo, pamoja na ratiba yako ya masomo.",
                 search: "Tafuta chumba (mf. TH E, 342)...", clearSearch: "Futa utafutaji", filter2: "Wazi kwa saa 2+ (kusoma kikundi)",
@@ -503,14 +632,16 @@
         const CARD = "pop glass p-4 rounded-3xl relative ";
 
         // Star (favourite) and share buttons. The data-venue attribute lets ONE click listener serve every card.
+        const viewNow = () => state.plan || state.now;         // the moment the room lists are showing: planned, or the real now
+
         function actionButtons(venue) {
             const isFav = favourites.includes(venue);
             const star = isFav ? "text-gold" : "text-ink/25";
             return `<div class="flex items-center gap-2 flex-shrink-0">
                 <button type="button" class="star-btn text-xl leading-none ${star} hover:scale-110 transition-transform" data-venue="${esc(venue)}" aria-pressed="${isFav}" aria-label="${t("favAria", { v: venue })}">&#9733;</button>
-                <button type="button" class="share-btn text-ink/40 hover:text-accent transition-colors" data-venue="${esc(venue)}" aria-label="${t("shareAria", { v: venue })}">
+                ${state.plan ? "" : `<button type="button" class="share-btn text-ink/40 hover:text-accent transition-colors" data-venue="${esc(venue)}" aria-label="${t("shareAria", { v: venue })}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
-                </button></div>`;
+                </button>`}</div>`;
         }
 
         function getMeta(venue) {
@@ -521,7 +652,7 @@
         function freeCard(r, i, animate) {
             let sub;
             if (r.nextStart !== null) {
-                sub = `${t("freeUntil")} <span class="font-bold text-ink">${fmtMin(r.nextStart)}</span> <span class="text-ink/40">&middot; ${dur(r.nextStart - state.now.minutes)}</span>`;
+                sub = `${t("freeUntil")} <span class="font-bold text-ink">${fmtMin(r.nextStart)}</span> <span class="text-ink/40">&middot; ${dur(r.nextStart - viewNow().minutes)}</span>`;
             } else {
                 sub = r.hadClassesToday ? t("freeRest") : t("freeAll");
             }
@@ -531,13 +662,13 @@
                         <p class="text-sm text-ink/70 mt-1">${sub}</p></div>
                     ${actionButtons(r.venue)}
                 </div>
-                <div class="mt-2 text-right"><span class="inline-flex items-center gap-1.5 bg-ok/10 text-ok ring-1 ring-ok/25 text-xs px-2.5 py-1 rounded-full font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_8px_rgb(var(--ok))]"></span>${t("available")}</span></div></div>`;
+                <div class="mt-2 text-right"><span class="inline-flex items-center gap-1.5 bg-ok/10 text-ok ring-1 ring-ok/25 text-xs px-2.5 py-1 rounded-full font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_8px_rgb(var(--ok))]"></span>${t("available")}</span></div>${dayExtra(r.venue)}</div>`;
         }
 
         function busyCard(r, i, animate) {
             const total = r.busyUntil - r.startMin;
-            const pct = Math.min(100, Math.max(0, Math.round((state.now.minutes - r.startMin) / total * 100)));
-            const left = r.busyUntil - state.now.minutes;
+            const pct = Math.min(100, Math.max(0, Math.round((viewNow().minutes - r.startMin) / total * 100)));
+            const left = r.busyUntil - viewNow().minutes;
             const groups = r.groups.map(g => `
                 <div class="mt-2"><p class="text-sm font-semibold text-ink/90 break-words">${esc(typeName(g.type))} &middot; ${esc(g.module)}</p>
                 <div class="flex flex-wrap gap-1 mt-1">${g.courses.map(c => `<span data-course-chip class="inline-block bg-accent/10 text-accent ring-1 ring-accent/20 text-xs px-2 py-0.5 rounded-full font-medium">${esc(c)}</span>`).join("")}</div></div>`).join("");
@@ -550,7 +681,34 @@
                 <div class="flex justify-between items-center gap-2 mt-2">
                     <p class="text-xs text-ink/75">${t("busyUntil")} <span class="font-bold text-ink">${fmtMin(r.busyUntil)}</span> &middot; ${t("leftD", { d: dur(left) })}</p>
                     <span class="flex-shrink-0 inline-flex items-center gap-1.5 bg-bad/10 text-bad ring-1 ring-bad/25 text-xs px-2.5 py-1 rounded-full font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-bad shadow-[0_0_8px_rgb(var(--bad))]"></span>${t("inUse")}</span>
-                </div></div>`;
+                </div>${dayExtra(r.venue)}</div>`;
+        }
+
+
+        // ---- Day view: the whole day of one room, as a bar of busy and free time plus a short list ----
+        function dayExtra(venue) {
+            const open = state.expanded.has(venue);
+            const chevron = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+            const btn = `<button type="button" class="day-btn mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 rounded" data-venue="${esc(venue)}" aria-expanded="${open}">${chevron}${t(open ? "dayHide" : "dayBtn")}</button>`;
+            return btn + (open ? dayPanel(venue) : "");
+        }
+        function dayPanel(venue) {
+            const at = viewNow(), idx = state.index;
+            const d = roomDay(idx, venue, at.day, idx.open, idx.close);
+            const span = idx.close - idx.open, pos = m => ((m - idx.open) / span * 100).toFixed(2);
+            const segs = d.busy.map(x => `<span class="absolute inset-y-0 rounded-sm bg-bad/80" style="inset-inline-start:${pos(x.s)}%;inline-size:${((x.e - x.s) / span * 100).toFixed(2)}%"></span>`).join("");
+            const mark = at.minutes >= idx.open && at.minutes <= idx.close ? `<span class="absolute inset-y-0 w-0.5 rounded bg-ink" style="inset-inline-start:${pos(at.minutes)}%"></span>` : "";
+            const mid = idx.open + Math.round(span / 2 / 60) * 60;
+            const free = d.free.length ? d.free.map(f => fmtMin(f.s) + "&ndash;" + fmtMin(f.e)).join(" &middot; ") : "&ndash;";
+            const rows = d.classes.length
+                ? `<ul class="mt-2 space-y-1.5">${d.classes.map(c => `<li class="flex gap-2 text-xs"><span class="font-bold text-ink flex-shrink-0">${fmtMin(c.s)}&ndash;${fmtMin(c.e)}</span><span class="text-ink/80 break-words">${esc(c.module)} &middot; ${esc(typeName(c.type))} &middot; ${c.courses.map(esc).join(", ")}</span></li>`).join("")}</ul>`
+                : `<p class="mt-2 text-xs text-ink/80">${t("dayNone")}</p>`;
+            return `<div data-dayview class="mt-3 pt-3 border-t border-ink/10">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-ink/80">${esc(dayName(at.day))}</p>
+                <div role="img" aria-label="${t("dayBar", { v: venue, d: dayName(at.day) })}" class="relative mt-2 h-3 rounded-full bg-ok/35 overflow-hidden">${segs}${mark}</div>
+                <div class="relative mt-1 h-3 text-[10px] text-ink/70"><span class="absolute left-0">${fmtMin(idx.open)}</span><span class="absolute left-1/2 -translate-x-1/2">${fmtMin(mid)}</span><span class="absolute right-0">${fmtMin(idx.close)}</span></div>
+                <p class="mt-2 text-xs text-ink/80"><span class="font-bold text-ok">${t("dayFree")}:</span> ${free}</p>
+                <p class="mt-2 text-[11px] font-bold uppercase tracking-widest text-ink/80">${t("dayClasses")}</p>${rows}</div>`;
         }
 
         function anim(i, animate) { return animate && i < 12 ? `style="animation-delay:${i * 30}ms"` : (animate ? "" : 'style="animation:none"'); }
@@ -562,8 +720,33 @@
             $("btnBusy").innerHTML = t("tabBusy") + badge(state.counts.busy);
         }
 
+
+        // ---- Plan ahead: the panel, the day pills and the banner ----
+        function renderPlan() {
+            const idx = state.index;
+            const at = viewNow();
+            $("planBtn").setAttribute("aria-expanded", String(state.planOpen));
+            $("planPanel").classList.toggle("hidden", !state.planOpen);
+            $("planState").textContent = state.plan ? dayShort(state.plan.day) + " " + fmtMin(state.plan.minutes) : t("planNow", null, true);
+            $("planBanner").classList.toggle("hidden", !state.plan);
+            if (state.plan) $("planShowing").textContent = t("planShowing", { d: dayName(state.plan.day), t: fmtMin(state.plan.minutes) }, true);
+            if (!idx || !at) return;
+            const days = DAY_ORDER.filter(d => idx.daysWithClasses.has(d) || d === at.day);
+            $("planDays").innerHTML = days.map(d => `<button type="button" data-plan-day="${esc(d)}" aria-pressed="${at.day === d}"
+                class="px-3.5 py-1.5 rounded-full text-xs font-bold ${at.day === d ? "bg-ink text-paper" : "glass text-ink/80"}">${esc(dayShort(d))}</button>`).join("");
+            if (document.activeElement !== $("planTime")) $("planTime").value = fmtMin(at.minutes);
+        }
+        function setPlan(p) {
+            if (!p) return;
+            const real = state.now;
+            state.plan = real && p.day === real.day && p.minutes === real.minutes ? null : p;
+            renderPlan();
+            if (state.index) renderRooms(false);
+        }
+
         function renderRooms(animate) {
-            const { index, now, search, filter2Hours } = state;
+            const { index, search, filter2Hours } = state;
+            const now = viewNow();
             const states = getRoomStates(index, now.day, now.minutes, search);
             let free = states.free;
             if (filter2Hours) free = filterFreeForAtLeast(free, now.minutes, 120);
@@ -586,6 +769,7 @@
             else if (now.minutes < index.open || now.minutes >= index.close) notice = t("outside", { a: fmtMin(index.open), b: fmtMin(index.close) });
             $("notice").innerHTML = notice;
             $("notice").classList.toggle("hidden", !notice);
+            renderPlan();
         }
 
         // --- MY CLASSES VIEW ---
@@ -661,7 +845,12 @@
                 ? `<span class="text-xs text-ink/90 mr-1">${t("tutGroup")}</span>` + chip("", t("all", null, true)) + sched.groups.map(g => chip(g, "G" + g)).join("")
                 : "";
             const summary = `<p class="text-xs text-ink/85 px-1">${esc(course)}${state.group ? " &middot; G" + esc(state.group) : ""} &middot; ${t(sched.total === 1 ? "week1" : "weekN", { n: sched.total })}</p>`;
-            container.innerHTML = nextUpCard(sched, now) + summary + sched.days.map(d => `<div>
+            const cal = `<div class="flex flex-wrap items-center gap-2 px-1">
+                <button type="button" data-ics class="glass inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold text-ink hover:ring-1 hover:ring-accent/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg>${t("icsBtn")}</button>
+                <label class="flex items-center gap-1.5 text-xs text-ink/80">${t("icsRepeat")}
+                    <select data-weeks class="glass rounded-full px-2.5 py-1.5 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-accent/70">${[4, 8, 12, 16].map(n => `<option class="bg-paper" value="${n}"${n === state.icsWeeks ? " selected" : ""}>${t("icsWeeks", { n }, true)}</option>`).join("")}</select></label></div>`;
+            container.innerHTML = nextUpCard(sched, now) + summary + cal + sched.days.map(d => `<div>
                 <h3 class="flex items-center gap-2 text-lg font-bold text-ink mb-2 border-b border-ink/10 pb-1.5">${esc(dayName(d.day))}${d.isToday ? ` <span class="text-[10px] uppercase tracking-wide bg-strong text-onstrong px-2 py-0.5 rounded-full">${t("today")}</span>` : ""}</h3>
                 <div class="space-y-2">${d.classes.map(classRow).join("")}</div></div>`).join("");
         }
@@ -670,7 +859,7 @@
         function loadSaved(key) { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } }
         function save(key, value) { try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {} }
         const COURSE_KEY = "campusVenues.course", GROUP_KEY = "campusVenues.group", LANG_KEY = "campusVenues.lang", THEME_KEY = "campusVenues.theme", ANN_KEY = "campusVenues.announce";
-        const ANN_ID = "draft3";                         // change this id to show a new announcement to everybody again
+        const ANN_ID = "update-nov28";                         // change this id to show a new announcement to everybody again
 
         // ---- Themes: the look is a data-theme attribute on <html>; the colours live in the CSS variables. ----
         const THEMES = ["midnight", "aurora", "soleil", "denim", "pixel", "rouge"];
@@ -726,6 +915,7 @@
             renderThemeGrid();
             renderTimetable();
             tick(true);                                      // redraws the clock and the room cards in the new language
+            if (state.index) renderRooms(false);             // also covers a planned time, which tick() leaves alone
         }
 
         // ---- Anonymous visit counts (GoatCounter). Off until you put your site code here, e.g. "ifmvenues". ----
@@ -741,6 +931,25 @@
         // Favourite rooms. The key is unchanged so students who already starred rooms keep them.
         // Parsing is guarded: blocked storage or damaged text must not stop the whole app from starting.
         const FAV_KEY = "ifm_fav_rooms";
+
+        function downloadICS() {
+            const course = state.selectedCourse;
+            if (!course || !state.bookings.length) return;
+            const now = state.now || campusNow();
+            const sched = getCourseSchedule(state.bookings, course, now.day, now.minutes, state.group);
+            if (!sched.total) return;
+            try {
+                const title = "IFM " + course + (state.group ? " G" + state.group : "");
+                const { text, count } = buildICS(sched.days, { title, today: campusDateParts(), weeks: state.icsWeeks, stamp: new Date() });
+                const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+                const a = document.createElement("a");
+                a.href = url; a.download = title.replace(/[^A-Za-z0-9_-]+/g, "-") + ".ics";
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                toast(t("icsDone", { n: count }));
+            } catch (e) { toast(t("icsFail")); }
+        }
+
         function loadFavourites() {
             try {
                 const v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -787,7 +996,7 @@
             if (!force && key === state.lastKey) return;
             state.lastKey = key;
             state.now = now;
-            renderRooms(true);
+            if (!state.plan) renderRooms(true);
             if (state.selectedCourse) renderTimetable();   // keeps the Now / Next badges current
         }
 
@@ -864,8 +1073,34 @@
             if (state.index) renderRooms(true);
         });
 
+        $("planBtn").addEventListener("click", () => { state.planOpen = !state.planOpen; renderPlan(); });
+        $("planDays").addEventListener("click", e => {
+            const b = e.target.closest("button[data-plan-day]");
+            if (!b) return;
+            setPlan(makePlan(b.dataset.planDay, fmtMin(viewNow().minutes)));
+        });
+        $("planTime").addEventListener("change", e => setPlan(makePlan(viewNow().day, e.target.value)));
+        $("planPanel").addEventListener("click", e => {
+            const add = e.target.closest("[data-plan-add]");
+            if (add) { setPlan(shiftTime(state.now, parseInt(add.dataset.planAdd, 10))); return; }
+            if (e.target.closest("[data-plan-tom]")) setPlan(makePlan(nextDay(state.now.day), "08:00"));
+        });
+        $("planReset").addEventListener("click", () => { state.plan = null; renderPlan(); if (state.index) renderRooms(false); });
+        $("timetableList").addEventListener("click", e => { if (e.target.closest("[data-ics]")) downloadICS(); });
+        $("timetableList").addEventListener("change", e => {
+            const s = e.target.closest("select[data-weeks]");
+            if (s && [4, 8, 12, 16].includes(parseInt(s.value, 10))) state.icsWeeks = parseInt(s.value, 10);
+        });
+
         // Star and Share: ONE listener for every card (event delegation), because the cards are rebuilt constantly.
         document.body.addEventListener("click", e => {
+            const day = e.target.closest(".day-btn");
+            if (day) {
+                const v = day.dataset.venue;
+                if (state.expanded.has(v)) state.expanded.delete(v); else state.expanded.add(v);
+                renderRooms(false);
+                return;
+            }
             const star = e.target.closest(".star-btn");
             if (star) {
                 const venue = star.dataset.venue;
